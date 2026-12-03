@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLIIT Connect Cricket Carnival — Register Your Team</title>
+<title>SLIIT Connect Cricket Carnival — Registration Closed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -730,6 +730,40 @@
   .org-actions .btn{ flex:1; }
 
   /* ===== CTA BAND ===== */
+
+  /* ===== REGISTRATION CLOSED ===== */
+  .closed-bar{
+    background:var(--leather);
+    color:#fff;
+    text-align:center;
+    padding:12px 20px;
+    font-size:14.5px;
+    font-weight:600;
+    line-height:1.45;
+  }
+  .closed-bar strong{ font-family:'JetBrains Mono',monospace; letter-spacing:1.5px; text-transform:uppercase; margin-right:8px; }
+  .hero-badge.closed{ background:rgba(176,58,46,0.28); border-color:rgba(255,120,105,0.6); color:#FFB3A8; }
+  .hero-badge.closed .blip{ background:#FF7A68; box-shadow:0 0 0 3px rgba(255,122,104,0.25); }
+  .closed-notice{
+    background:rgba(176,58,46,0.18);
+    border:1px solid rgba(255,120,105,0.45);
+    border-radius:var(--radius-sm);
+    padding:16px 18px;
+    margin:0 0 26px;
+    max-width:480px;
+    color:#fff;
+    font-size:15px;
+    line-height:1.55;
+  }
+  .closed-notice b{ display:block; font-family:'Anton',sans-serif; font-weight:400; letter-spacing:0.8px; text-transform:uppercase; font-size:20px; margin-bottom:4px; color:#FFB3A8; }
+  .btn-closed{
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--paper-dim); color:var(--ink-soft);
+    border:1.5px dashed var(--seam);
+    font-weight:700; cursor:not-allowed; user-select:none;
+  }
+  .sec-head-row .btn-closed{ flex-shrink:0; font-size:15px; padding:17px 32px; border-radius:999px; }
+
   .cta-band{
     background:linear-gradient(135deg, #2E276B 0%, #1B164A 100%);
     color:#fff;
@@ -821,6 +855,9 @@
 </head>
 <body>
 
+<!-- ================= REGISTRATION CLOSED BAR ================= -->
+<div class="closed-bar" role="status"><strong>Registration Closed</strong> We've received enough teams — thank you! Match details stay available here until match day.</div>
+
 <!-- ================= NAV ================= -->
 <header class="nav">
   <div class="nav-inner">
@@ -828,22 +865,22 @@
     <nav class="nav-links">
       <a href="#home">Home</a>
       <a href="#match-info">Match Information</a>
-      <a href="#registration">Registration</a>
-      <a href="#pathway">Registration Pathway</a>
+      <a href="#registration">Requirements</a>
+      <a href="#pathway">Team Pathway</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a href="register.html" class="btn btn-primary btn-sm">Register Your Team</a>
+      <span class="btn btn-closed btn-sm" aria-disabled="true">Registration Closed</span>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home">Home</a>
     <a href="#match-info">Match Information</a>
-    <a href="#registration">Registration</a>
-    <a href="#pathway">Registration Pathway</a>
+    <a href="#registration">Requirements</a>
+    <a href="#pathway">Team Pathway</a>
     <a href="#contact">Contact</a>
-    <a href="register.html" class="btn btn-primary" style="margin-top:14px;">Register Your Team</a>
+    <span class="btn btn-closed" style="margin-top:14px;" aria-disabled="true">Registration Closed</span>
   </div>
 </header>
 
@@ -857,16 +894,17 @@
   <div class="hero-inner">
     <div>
       <div class="hero-badges">
-        <span class="hero-badge live"><span class="blip"></span>Registration Open</span>
+        <span class="hero-badge closed"><span class="blip"></span>Registration Closed</span>
         <span class="hero-badge">8 Players Per Team</span>
         <span class="hero-badge">12 December</span>
         <a href="https://maps.app.goo.gl/k9JYkLcpcaxcvxjQ7?g_st=ic" target="_blank" rel="noopener" class="hero-badge venue">Angampitiya Play Ground &#8599;</a>
       </div>
       <h1>SLIIT <span>Connect</span><br>Cricket Carnival</h1>
       <p class="tagline">Bring Your Team. Own the Pitch. A fast-paced 8 a side cricket showdown for university students — one match day, eight players a side, all in.</p>
+      <div class="closed-notice"><b>Registration is now closed</b>All team slots are filled. Registered teams can find match details, requirements and organizer contacts below.</div>
       <div class="hero-ctas">
-        <a href="#registration" class="btn btn-primary">Register Your Team</a>
-        <a href="#match-info" class="btn btn-ghost">View Match Details</a>
+        <a href="#match-info" class="btn btn-primary">View Match Details</a>
+        <a href="#contact" class="btn btn-ghost">Contact Organizers</a>
       </div>
       <div class="scoreboard">
         <div class="cell">
@@ -879,7 +917,7 @@
         </div>
         <div class="cell">
           <span class="label">Slots Left</span>
-          <span class="value">OPEN</span>
+          <span class="value">FULL</span>
         </div>
       </div>
     </div>
@@ -1010,11 +1048,11 @@
   <div class="wrap">
     <div class="sec-head-row">
       <div class="sec-head">
-        <span class="eyebrow">Registration Requirements</span>
-        <h2>What your team<br>needs to register</h2>
-        <p>Have these ready before you start — it keeps verification quick and your slot confirmed sooner.</p>
+        <span class="eyebrow">Requirements</span>
+        <h2>What registered teams<br>need to have ready</h2>
+        <p>Registration is closed. If your team is already registered, use this checklist to make sure everything is ready for verification and match day.</p>
       </div>
-      <a href="register.html" class="btn btn-primary btn-register-cta">Register Now &rarr;</a>
+      <span class="btn btn-closed" aria-disabled="true">Registration Closed</span>
     </div>
 
     <div class="req-grid">
@@ -1063,9 +1101,9 @@
 <section class="pathway-section padded" id="pathway">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Registration Pathway</span>
+      <span class="eyebrow">Team Pathway</span>
       <h2>From sign-up<br>to match day</h2>
-      <p>Five simple steps take your team from registration to the middle of the pitch.</p>
+      <p>Five steps take a registered team from sign-up to the middle of the pitch.</p>
     </div>
 
     <div class="timeline">
@@ -1109,7 +1147,7 @@
     <div class="sec-head">
       <span class="eyebrow">Contact Organizers</span>
       <h2>Questions?<br>Talk to the team</h2>
-      <p>Reach out directly to the organizers below for anything about registration or match day.</p>
+      <p>Reach out directly to the organizers below for anything about your registration or match day.</p>
     </div>
 
     <div class="contact-grid">
@@ -1148,9 +1186,9 @@
 <!-- ================= CTA BAND ================= -->
 <section class="cta-band">
   <div class="wrap">
-    <h2>Eight players. One shot. Register now.</h2>
-    <p>Match day is Saturday, 12 December at Angampitiya Play Ground — don't leave your squad short.</p>
-    <a href="register.html" class="btn btn-primary">Register Your Team</a>
+    <h2>Registration is closed. See you on the pitch.</h2>
+    <p>Match day is Saturday, 12 December at Angampitiya Play Ground — captains, make sure all 8 players are ready.</p>
+    <a href="#match-info" class="btn btn-primary">View Match Details</a>
   </div>
 </section>
 
@@ -1167,8 +1205,8 @@
         <ul>
           <li><a href="#home">Home</a></li>
           <li><a href="#match-info">Match Information</a></li>
-          <li><a href="#registration">Registration</a></li>
-          <li><a href="#pathway">Registration Pathway</a></li>
+          <li><a href="#registration">Requirements</a></li>
+          <li><a href="#pathway">Team Pathway</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -1190,7 +1228,7 @@
 
 <!-- ================= MOBILE STICKY CTA ================= -->
 <div class="sticky-cta">
-  <a href="register.html" class="btn btn-primary">Register Your Team</a>
+  <a href="#match-info" class="btn btn-primary">Registration Closed — View Match Details</a>
 </div>
 
 <script>

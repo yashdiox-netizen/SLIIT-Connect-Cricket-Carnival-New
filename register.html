@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Register Your Team — SLIIT Connect Cricket Carnival</title>
+<title>Registration Closed — SLIIT Connect Cricket Carnival</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -559,14 +559,54 @@
   @media (max-width:400px){
     .step-item .step-label{ display:none; }
   }
+
+  /* ===== REGISTRATION CLOSED =====
+     To reopen registration: remove class="reg-closed" from <body> and delete the .closed-card block. */
+  .closed-card{ display:none; max-width:560px; margin:36px auto 60px; padding:0 20px; }
+  .closed-card .inner{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:44px 28px; text-align:center;
+  }
+  .closed-icon{
+    width:64px; height:64px; border-radius:50%; margin:0 auto 20px;
+    background:#FBE6E3; color:var(--leather);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .closed-card h1{ font-size:clamp(30px,6vw,42px); margin:0 0 12px; }
+  .closed-card p{ font-size:15.5px; color:var(--ink-soft); line-height:1.65; margin:0 auto 26px; max-width:420px; }
+  .closed-card .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  body.reg-closed .closed-card{ display:block; }
+  body.reg-closed .page-head,
+  body.reg-closed .stepper,
+  body.reg-closed .form-wrap{ display:none !important; }
 </style>
 </head>
-<body>
+<body class="reg-closed">
 
 <div class="topbar">
   <div class="topbar-inner">
     <div class="logo"><img src="sliit-logo.png" alt="SLIIT"><span class="brand-sep"></span>SLIIT Connect Cricket Carnival</div>
     <a href="index.html" class="back-link">&larr; Back to Home</a>
+  </div>
+</div>
+
+
+<div class="closed-card">
+  <div class="inner">
+    <div class="closed-icon">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <span class="eyebrow">Team Registration</span>
+    <h1 style="margin-top:14px;">Registration Closed</h1>
+    <p>Thank you for the amazing response! We've received enough teams, so registration for the SLIIT Connect Cricket Carnival is now closed. Match details and organizer contacts are still available on the home page.</p>
+    <div class="event-meta" style="justify-content:center; margin-bottom:28px;">
+      <span class="event-pill">Saturday, 12 December 2026</span>
+      <a href="https://maps.app.goo.gl/k9JYkLcpcaxcvxjQ7?g_st=ic" target="_blank" rel="noopener" class="event-pill">Angampitiya Play Ground &#8599;</a>
+    </div>
+    <div class="actions">
+      <a href="index.html#match-info" class="btn btn-primary">View Match Details</a>
+      <a href="index.html#contact" class="btn btn-outline-dark">Contact Organizers</a>
+    </div>
   </div>
 </div>
 
@@ -968,6 +1008,7 @@
 
   // ---- Submit ----
   form.addEventListener('submit', function(e){
+    if (document.body.classList.contains('reg-closed')) { e.preventDefault(); return; }
     e.preventDefault();
     hideSubmitError();
 
